@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>BELAJAR TAILWIND CSS</title>
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *)) {
+      }
+    </style>
+  </head>
+  <body class="bg-dark-100 dark:bg-gray-900">
+    <h1 class="text-red-300 text-center text-4xl mt-5 dark:text-white">HELLO WORLD!</h1>
+
+    <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" onclick="document.documentElement.classList.toggle('dark')">dark</button>
+
+    <p class="text-green-500 hover:text-green-700 pl-12">
+      Lorem ipsum dolor sit amet.
+    </p>
+
+    <hr class="my-5 border-2 border-gray-400" />
+
+    <div class="container mx-auto mt-5">
+      <div
+        class="bg-pink-500 flex flex-col gap-4 md:flex-row text-white p-4 rounded-lg"
+      >
+        <div class="bg-red-500 basis-full p-6 rounded">1</div>
+
+        <div class="bg-yellow-500 basis-full p-6 rounded">2</div>
+
+        <div class="bg-green-800 basis-full p-6 rounded">3</div>
+      </div>
+
+      <hr class="my-8 border-2 border-gray-400" />
+
+      <h2 class="text-4xl font-bold text-center mb-5 text-black">Grid</h2>
+
+      <div class="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+        <div class="bg-red-500 text-white p-4 text-center col-span-2">1</div>
+        <div class="bg-red-500 text-white p-4 text-center">3</div>
+        <div class="bg-red-500 text-white p-4 text-center row-span-2">4</div>
+        <div class="bg-red-500 text-white p-4 text-center hover:bg-green-500">
+          5
+        </div>
+        <div class="bg-red-500 text-white p-4 rounded-tr-2xl text-center">
+          6
+        </div>
+        <div class="bg-red-500 text-white p-4 rounded-md text-center">7</div>
+      </div>
+
+      <hr class="my-8 border-2 border-gray-400" />
+      <div
+        class="mx-auto bg-green-800 w-2xl h-auto flex flex-col items-center p-5 gap-y-5 rounded-tr-4xl hover:shadow-2xl hover:scale-110 transform transiton duration-300"
+      >
+        <h1 class="text-center text-2xl text-white font-semibold">
+          Belajar Tailwind
+        </h1>
+        <p class="text-center text-2xl text-white">
+          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Natus nulla
+          reprehenderit vero quos doloribus. Nam ipsam tempora officiis
+          molestiae magnam.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

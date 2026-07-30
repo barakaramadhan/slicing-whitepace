@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Slicing</title>
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *)) {
+      }
+    </style>
+  </head>
+  <body class="bg-dark-100 dark:bg-gray-900">
+    <nav
+      class="fixed top-0 left-0 w-full bg-[#043873] z-50 shadow-lg dark:bg-[#0F3040]"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="flex items-center justify-between h-24">
+          <a href="#" class="flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="40"
+              height="40"
+              viewBox="0 0 512 512"
+              fill="currentColor"
+              class="h-10 w-10"
+            >
+              <path
+                fill="#fff"
+                d="M60 75h95c20 0 30 24 16 38L83 201c-14 14-38 4-38-16V97c0-12 10-22 22-22zm392 0h-95c-20 0-30 24-16 38l88 88c14 14 38 4 38-16V97c0-12-10-22-22-22zM256 120l171 170-55 55-116-115-116 115-55-55z"
+              />
+            </svg>
+            <span class="text-white text-4xl font-bold"> whitepace </span>
+          </a>
+
+          <div class="hidden lg:flex items-center gap-10">
+            <a
+              href="#"
+              class="text-white hover:text-gray-200 flex items-center gap-1"
+            >
+              Products
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="#"
+              class="text-white hover:text-gray-200 flex items-center gap-1"
+            >
+              Solutions
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="#"
+              class="text-white hover:text-gray-200 flex items-center gap-1"
+            >
+              Resources
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="#"
+              class="text-white hover:text-gray-200 flex items-center gap-1"
+            >
+              Pricing
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-6">
+            <button
+              class="bg-[#FFE492] hover:bg-[#ffd45d] text-[#043873] font-semibold px-8 py-4 rounded-lg transition"
+              onclick="alert('SILAHKAN LOGIN')"
+            >
+              Login
+            </button>
+
+            <button
+              class="bg-[#4F9CF9] hover:bg-[#3488f0] text-white font-medium px-8 py-4 rounded-lg flex items-center gap-2 transition"
+            >
+              Try Whitepace free
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+
+            <button
+              class="bg-[#FFE492] hover:bg-[#ffd45d] text-[#043873] font-semibold px-8 py-4 rounded-lg transition-all duration-300"
+            >
+              <svg
+                id="btn-toggle"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path
+                  d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!--menu mobile  -->
+          <div class="flex items-center gap-4 justify-center lg:hidden">
+            <svg class="text-white " id="btn-toggle-mobile"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="icon icon-tabler icons-tabler-filled icon-tabler-moon"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path
+                d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z"
+              />
+            </svg>
+
+            <button id="menu-btn" class="lg:hidden text-white">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                id="menu-icon"
+                class="w-9 h-9"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  id="menu-path"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- nav mode mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden pb-6">
+          <div class="flex flex-col gap-5 border-t border-white/20 pt-5">
+            <a href="#" class="text-white hover:text-gray-300">Products</a>
+            <a href="#" class="text-white hover:text-gray-300">Solutions</a>
+            <a href="#" class="text-white hover:text-gray-300">Resources</a>
+            <a href="#" class="text-white hover:text-gray-300">Pricing</a>
+
+            <button
+              class="bg-[#FFE492] hover:bg-[#ffd45d] text-[#043873] font-semibold py-3 rounded-lg transition"
+            >
+              Login
+            </button>
+
+            <button
+              class="bg-[#4F9CF9] hover:bg-[#3488f0] text-white font-medium py-3 rounded-lg flex justify-center items-center gap-2 transition"
+            >
+              Try Whitepace free
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Section 1 -->
+    <div
+      class="gap-x-24 bg-[#043873] px-5 py-14 text-center text-white md:flex md:items-center md:px-10 md:text-left -mt-1 dark:bg-[#0F3040]"
+    >
+      <div class="md:w-1/2">
+        <h1 class="mt-10 text-4xl font-bold md:text-5xl">
+          Get More Done with whitepace
+        </h1>
+        <p class="mt-7 tracking-wider">
+          Project management software that enables your teams to collaborate,
+          plan, analyze and manage everyday tasks
+        </p>
+        <button
+          class="mt-10 rounded-lg bg-[#4F9CF9] px-7 py-4 transition hover:bg-sky-600"
+        >
+          Try TasKey Free ->
+        </button>
+      </div>
+
+      <div
+        class="mx-auto mt-20 md:w-1/2 overflow-hidden bg-[#C4DEFD] aspect-[4/3] md:aspect-[16/10] rounded-lg shadow-md flex items-center justify-center"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80"
+          alt="Dashboard Hero Image"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div
+      class="gap-x-24 px-5 py-14 text-center text-black md:flex md:items-center md:px-10 md:text-left md:align-middle dark:bg-[#061E29]"
+    >
+      <div class="md:w-1/2">
+        <h1 class="mt-10 text-4xl font-bold md:text-5xl dark:text-white">
+          Project Management
+        </h1>
+        <p class="mt-7 tracking-wider dark:text-white">
+          Images, videos, PDFs and audio files are supported. Create math
+          expressions and diagrams directly from the app. Take photos with the
+          mobile app and save them to a note.
+        </p>
+        <button
+          class="mt-10 rounded-lg bg-[#4F9CF9] px-7 py-4 text-white transition hover:bg-sky-600"
+        >
+          Get Started ->
+        </button>
+      </div>
+
+      <div
+        class="mx-auto mt-20 md:w-1/2 overflow-hidden bg-[#C4DEFD] aspect-[4/3] md:aspect-[16/10] rounded-lg shadow-md flex items-center justify-center"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80"
+          alt="Project Management Showcase"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div
+      class="gap-x-24 px-5 py-14 text-center text-black md:flex md:flex-row-reverse md:items-center md:px-10 md:text-left md:align-middle dark:bg-[#061E29]"
+    >
+      <div class="md:w-1/2">
+        <h1 class="mt-10 text-4xl font-bold md:text-5xl dark:text-white">
+          Work together
+        </h1>
+        <p class="mt-7 tracking-wider dark:text-white">
+          With whitepace, share your notes with your colleagues and collaborate
+          on them. You can also publish a note to the internet and share the URL
+          with others.
+        </p>
+        <button
+          class="mt-10 rounded-lg bg-[#4F9CF9] px-7 py-4 text-white transition hover:bg-sky-600"
+        >
+          Try it now ->
+        </button>
+      </div>
+
+      <div
+        class="mx-auto mt-20 md:w-1/2 overflow-hidden bg-[#C4DEFD] aspect-[4/3] md:aspect-[16/10] rounded-lg shadow-md flex items-center justify-center"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+          alt="Work Together Collaboration"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Section 4 -->
+    <div
+      class="gap-x-24 bg-[#043873] px-5 py-14 text-center text-white md:flex md:items-center md:px-10 md:text-left dark:bg-[#0F3040]"
+    >
+      <div class="md:w-1/2">
+        <h1 class="mt-10 text-4xl font-bold md:text-5xl">Use as Extension</h1>
+        <p class="mt-7 tracking-wider">
+          Use the web clipper extension, available on Chrome and Firefox, to
+          save web pages or take screenshots as notes.
+        </p>
+        <button
+          class="mt-10 rounded-lg bg-[#4F9CF9] px-7 py-4 transition hover:bg-sky-600"
+        >
+          Let’s Go ->
+        </button>
+      </div>
+
+      <div
+        class="mx-auto mt-20 md:w-1/2 overflow-hidden bg-[#C4DEFD] aspect-[4/3] md:aspect-[16/10] rounded-lg shadow-md flex items-center justify-center"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+          alt="Web Extension Utility"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+
+    <div
+      class="gap-x-24 px-5 py-14 text-center text-black md:flex md:flex-col md:items-center md:px-10 md:align-middle dark:bg-[#061E29]"
+    >
+      <div class="md:w-1/2">
+        <h1 class="mt-10 text-4xl font-bold md:text-5xl dark:text-white">
+          Our Sponsors
+        </h1>
+      </div>
+
+      <!-- Berubah menjadi flex-col di mobile, dan grid 4 kolom di layar md ke atas -->
+      <div
+        class="w-full flex flex-col md:grid md:grid-cols-4 gap-6 md:gap-16 mt-12"
+      >
+        <div
+          class="mx-auto w-full overflow-hidden aspect-square rounded-xl flex items-center justify-center p-4"
+        >
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQwIjdZMnMJxqqm484ANOyj8Ip3Tntq67kMuD1SvM_fA&s"
+            alt="Sponsor 1"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div
+          class="mx-auto w-full overflow-hidden aspect-square rounded-xl flex items-center justify-center p-4"
+        >
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk8BDg4OExETJhUVJk81LTVPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT//AABEIAKQA9gMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABQYBAgQDB//EAEQQAAIBAwEDBgkGDQUAAAAAAAABAgMEEQUGEiETFDFBUbEVIjI1YXFyc5EWM1OBkqEjJTQ2QkNSYoKTssLRJERUdMH/xAAbAQEAAwEAAwAAAAAAAAAAAAAAAwQFBgECB//EAB8RAQACAgIDAQEAAAAAAAAAAAABAgMEBRESITFBE//aAAwDAQACEQMRAD8A+mgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAw3gxvLtOTVnKOlXUotpqm8NdRQVdXOPymt9pkGbP8AzmO1vW1JzxMxPx9J3l2oZ9R8251c/wDJq/bZJbP3FeesUozrVJRcZcHJ46COu1Fp66TZOOtjrNu/i8fWM+kosrm435fh6nS/0n2mOcXH09T7TKs8lWPXTL84XvPpMlItLiu7yinWqNb6XlF2Rc1tiM0TMQ9ontkAFl5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFrHmm692z54ug+hay/xTde7Z886ihuR7hs8XMeNmST2c89UfVLuIvJJ7OeeqXsy7irjjqy9tWj+Vms/Ll7T7zBmfzkvafeYM29Z7lyEvaz/AC2h7yJekUSzf+toe8Re0a/GR1WUmP4jdfva1hpcrm33eUjKK4rK4sh9E2jurrUqdvecnuVMqLjHHjdXWSG13mGp7cO8qU7eVvZWOo0srenJN9kot4+7uNRI+jkRtHqs9Ms4O3w69WeI5WUl1skLK4heWVK4g/FqRUip6nLwztPG1j41Kj4rx1JcZf4A79nNavNRvqlG5dPdjT3luxxxyay1PVVtIrXk3yHKbu5ucN3tycGxuHq9fC4ck+H8RKPXLn5RrTuTpck6u5nD3sYyBYUZIzWdXo6VRTlHfqz8iGfvfoICnrmu3EXWt7Peo/u0m18QLkMkDU1i4js4tQ5KEa28ouLTx04I35UXlW2hC2t4yuW25bsW1FdXAC4Ar71/m2j29zdU966rJ4prhxT6+wjY65r1aHL0LTNHtjSbXxAuQK/oW0MdQq83uIKnXfGLj5Mvj1mNb2gnZ3fM7KkqtfhvN9WehJdoFhBWbDVNaV/Qo39q406ssbzhjH1o79a1ulpUFDcdSvNZjDo4drAlwU3w5r04cvCz/AYzlUW1j1knpO0KvqVWlOmoXUIOUYrip8Or0+gDn2q1Wvb1KdnaSlCU4705Lpw3hI30bTb3Ta8r2+u1KjyTco70m4vg/V1Mrmq3l3d30K93Q5KqoJKO61wzlcGSlxrWsVLapSqafu05Qab5OXBY6QLHpur22p1KsbXfapYzKUcJ57CQPnmiX97Y8tzG25dzUd7xG8dnQX20qVKtrSqVY7tSUU5LGMMD2AAHLqNWVCwr1YpOUINrKyin/KC8+itv5RbdY803Xupdx88XSaGlipkifKO2TyGxkxWiKT0lvlBefRW38pHfour3N1qVOjUp0FFptuMMMrRKbN+eaXsy7ixn18VcdpiFTX3M9stYtb0m3fVU34lLp/YHP6v7FL7BzS6X62Y6j5vfZyxaepdvGDH1Hp20b2pKtBOFLDfVEnV0FZt/yin7SLMja4rLa9LeSntUrSY6Qu13mGp7cO84LCy59sVyKXjpznD2k2d21zS0Gpl/pw7zbZT836WMPxpd7NZVRGgavzTRLynUfjUFvU16+GPie2yNrJ0LnUKi8apmEW+zpb+PcQ2uWUrXWalCmsKtJSprtT6viXizto2emQt49FOGH68cQKtsb54re6f9Rq/z6j/2P7TOxjXhevx/Uv8AqMNr5dR4/wC4/tA11pc62rjQqvxOUp0+nq4ZLvCEYRUILdiuCS6ipbVadXhdR1K3jKS4Oe6suLXQzehthBW65e2m6qXFxaSf+AJLatKOg1ccPHj3nPsfRhHTJ11Hx51Gm/Qjy1W9nfbIu6qRUHOaws/vHVsh5k4P9ZICD2i/D7TRoVH4macPqfT3l2jCMIKEFiMVhJdRVtrNNq84hqNvGTwkpqKy4tdDFDbCmrdcvbydVLi4yW62Bw6rFWm1ydFYXKU5YXa+k99oLG8tdXepW1OU4OSnvJb25JcOK7OBro9rc6vrPhOvBqkp7+eptdCXaSV3tLCy1K4tbm3co03iMoPi1jsYGdI2kpXtSNC6gqVaXBNPMZP/AMIjUVzvbCVKtxhy0IY9CWcHkvxxtDCrY0JU4OUZSwvJx0t9SO7afT69DUFqdrFyg8OTivIkuv1MC3JJRwljC6CjygrXbNRoLC5wuC9K4r7yQp7YU+b5naydZLjiS3c95z7P2VzqGrPVLmLjTU3NNrG/L0egDz2s8/UcfRw72WvUc+Crj3Mu4qe1jXh+lxXzcO9luuqbrWFWnF8Z03FfACt7D9N5/B3MtnWUDQ9V8C1riFxRnJySUkuDi0Xq0rc5taVdR3VUipY7MgewAA4tY81XXu5dx88w+k+l16MLihOjUWYTjhkV8mdN+jn9tlzV2a4omJZ27qXzzEwpJKbOeeaXsy7ixfJnTPo5/aZ72miWVncKvQhJTimk3LJNm3KXxzWP1Vw8dkpki0/iIl5TXpME69Mtm87sviPBdt2S+JxVuJzTPcS6uNusQhrf5+n7SLMug446bbwkpJPKeVxO1Glx+rfXrMWVs+WMkxMNZQjNYlFSXY1kRhGEd2EVFdiWDYGigaSpQlJSlGLkuhtcUbYMgDSNKnBtwhCLfWopDkae/v8AJw3unO7xybgDGF92DwdlaOe/zahvdvJrJ0ADR04SjuyjFx7GuBmMIwWIRUV2JYNgBjB4OxtHPfdrRcv2nTWToAGFFJJJJY6DyrW1Cv8APUadT2opnsAPOlRpUY7tKnCC7IrBvuoyAOfmVpv7/NaG928msnuopLC4IyANJUacpb0oRk+1xTNsGQB4VLO2qT36lvSnJdcoJs9oxUVhJJdiMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/9k="
+            alt="Sponsor 2"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div
+          class="mx-auto w-full overflow-hidden aspect-square rounded-xl flex items-center justify-center p-4"
+        >
+          <img
+            src="data:image/png;base64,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"
+            alt="Sponsor 3"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div
+          class="mx-auto w-full overflow-hidden aspect-square rounded-xl w flex items-center justify-center p-4"
+        >
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHbXBWVZZyY6hqS3E51jdC_E1MNbPRBgvHbszgEA7nSg&s=10"
+            alt="Sponsor 4"
+            class="w-full h-full object-contain"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="bg-[#043873] px-5 py-16 text-white lg:px-20 lg:py-28 dark:bg-[#0F3040]"
+    >
+      <div class="mx-auto max-w-sm lg:max-w-2xl lg:text-center">
+        <h1 class="text-5xl leading-tight font-bold lg:text-7xl">
+          Try Whitepace <br />
+          today
+        </h1>
+
+        <p
+          class="mt-8 text-xl leading-relaxed text-gray-200 lg:mx-auto lg:mt-6 lg:max-w-2xl lg:text-2xl"
+        >
+          Get started for free. Add your whole team as your needs grow.
+        </p>
+
+        <button
+          class="mt-12 rounded-lg bg-[#4F9CF9] px-8 py-4 text-lg font-medium transition lg:px-10 lg:py-5 lg:text-xl"
+        >
+          Try Taskey free →
+        </button>
+
+        <p class="mt-12 text-xl text-gray-200 lg:text-2xl">
+          On a big team? Contact sales
+        </p>
+
+        <div
+          class="mt-10 flex items-center gap-10 lg:mt-14 lg:justify-center lg:gap-14"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="lg:h-14 lg:w-14"
+          >
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path
+              d="M15.079 5.999l.239 .012c1.43 .097 3.434 1.013 4.508 2.586a1 1 0 0 1 -.344 1.44c-.05 .028 -.372 .158 -.497 .217a4.15 4.15 0 0 0 -.722 .431c-.614 .461 -.948 1.009 -.942 1.694c.01 .885 .339 1.454 .907 1.846c.208 .143 .436 .253 .666 .33c.126 .043 .426 .116 .444 .122a1 1 0 0 1 .662 .942c0 2.621 -3.04 6.381 -5.286 6.381c-.79 0 -1.272 -.091 -1.983 -.315l-.098 -.031c-.463 -.146 -.702 -.192 -1.133 -.192c-.52 0 -.863 .06 -1.518 .237l-.197 .053c-.575 .153 -.964 .226 -1.5 .248c-2.749 0 -5.285 -5.093 -5.285 -9.072c0 -3.87 1.786 -6.92 5.286 -6.92c.297 0 .598 .045 .909 .128c.403 .107 .774 .26 1.296 .508c.787 .374 .948 .44 1.009 .44h.016c.03 -.003 .128 -.047 1.056 -.457c1.061 -.467 1.864 -.685 2.746 -.616l-.24 -.012z"
+            />
+          </svg>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="lg:h-14 lg:w-14"
+          >
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path
+              d="M21 13v5c0 1.57 -1.248 2.832 -2.715 2.923l-.113 .003l-.042 .018a1 1 0 0 1 -.336 .056l-.118 -.008l-4.676 -.585v-7.407zm-10 0v7.157l-5.3 -.662c-1.514 -.151 -2.7 -1.383 -2.7 -2.895v-3.6zm0 -9.158v7.158h-8v-3.6c0 -1.454 1.096 -2.648 2.505 -2.87zm10 2.058v5.1h-8v-7.409l4.717 -.589c1.759 -.145 3.283 1.189 3.283 2.898"
+            />
+          </svg>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="lg:h-14 lg:w-14"
+          >
+            <path d="M4 10v6" />
+            <path d="M20 10v6" />
+            <path
+              d="M7 9h10v8a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a5 5 0 0 1 10 0"
+            />
+            <path d="M8 3l1 2" />
+            <path d="M16 3l-1 2" />
+            <path d="M9 18v3" />
+            <path d="M15 18v3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="-mt-[10px] bg-[#043873] px-5 py-16 text-white dark:bg-[#0F3040]"
+    >
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-center gap-14 lg:flex-row lg:items-start lg:justify-between"
+      >
+        <div class="max-w-[280px] text-center lg:text-left">
+          <h1
+            class="flex items-center justify-center gap-2 text-[28px] font-bold lg:justify-start"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="40"
+              height="40"
+              viewBox="0 0 512 512"
+              fill="currentColor"
+              class="h-10 w-10"
+            >
+              <path
+                fill="#fff"
+                d="M60 75h95c20 0 30 24 16 38L83 201c-14 14-38 4-38-16V97c0-12 10-22 22-22zm392 0h-95c-20 0-30 24-16 38l88 88c14 14 38 4 38-16V97c0-12-10-22-22-22zM256 120l171 170-55 55-116-115-116 115-55-55z"
+              />
+            </svg>
+            whitepace
+          </h1>
+
+          <p class="mt-5 text-center text-[18px] leading-8 lg:text-left">
+            Whitepace was created for the new ways we live and work. We make a
+            better workspace around the world.
+          </p>
+        </div>
+
+        <!-- Product -->
+        <div class="text-center lg:text-left">
+          <h3 class="text-xl font-bold">Product</h3>
+          <ul class="mt-5 space-y-4">
+            <li>Overview</li>
+            <li>Pricing</li>
+            <li>Customer stories</li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div class="text-center lg:text-left">
+          <h3 class="text-xl font-bold">Resources</h3>
+          <ul class="mt-5 space-y-4">
+            <li>Blog</li>
+            <li>Guides & tutorials</li>
+            <li>Help center</li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="text-center lg:text-left">
+          <h3 class="text-xl font-bold">Company</h3>
+          <ul class="mt-5 space-y-4">
+            <li>About us</li>
+            <li>Careers</li>
+            <li>Media kit</li>
+          </ul>
+        </div>
+
+        <!-- CTA -->
+        <div class="max-w-[260px] text-center lg:text-left">
+          <h2 class="text-4xl font-bold">Try It Today</h2>
+
+          <p class="mt-6 text-[18px] leading-8">
+            Get started for free. Add your whole team as your needs grow.
+          </p>
+
+          <button
+            class="mt-8 rounded-lg bg-[#4F9CF9] px-8 py-4 font-medium transition hover:bg-blue-500"
+          >
+            Start today →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="-mt-4 bg-[#043873] dark:bg-[#0F3040]">
+      <hr class="size-max:hidden hidden border-gray-500 lg:block" />
+
+      <div class="lg:mt-12 lg:flex lg:items-center lg:justify-around">
+        <div
+          class="flex flex-col items-center lg:flex-row lg:items-center lg:gap-6 lg:pb-12"
+        >
+          <h1
+            class="flex items-center gap-3 pt-5 text-[18px] text-white lg:pt-0"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="icon icon-tabler icon-tabler-world"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+              <path d="M3.6 9h16.8" />
+              <path d="M3.6 15h16.8" />
+              <path d="M11.5 3a17 17 0 0 0 0 18" />
+              <path d="M12.5 3a17 17 0 0 1 0 18" />
+            </svg>
+
+            English
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="icon icon-tabler icon-tabler-chevron-down"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M6 9l6 6l6 -6" />
+            </svg>
+          </h1>
+
+          <ul class="flex flex-col items-center lg:flex-row lg:gap-6">
+            <li class="pt-4 text-[16px] text-white lg:pt-0">Terms & privacy</li>
+            <li class="pt-4 text-[16px] text-white lg:pt-0">Security</li>
+            <li class="pt-4 text-[16px] text-white lg:pt-0">Status</li>
+            <li class="pt-4 text-[16px] text-white lg:pt-0">
+              ©2021 Whitepace LLC.
+            </li>
+          </ul>
+        </div>
+
+        <hr class="mx-5 my-6 border-gray-500 lg:hidden" />
+
+        <div class="flex justify-center gap-8 pb-6 text-white lg:pb-10">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="icon icon-tabler icon-tabler-brand-facebook"
+          >
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path
+              d="M18 2a1 1 0 0 1 .993 .883l.007 .117v4a1 1 0 0 1 -.883 .993l-.117 .007h-3v1h3a1 1 0 0 1 .991 1.131l-.02 .112l-1 4a1 1 0 0 1 -.858 .75l-.113 .007h-2v6a1 1 0 0 1 -.883 .993l-.117 .007h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-6h-2a1 1 0 0 1 -.993 -.883l-.007 -.117v-4a1 1 0 0 1 .883 -.993l.117 -.007h2v-1a6 6 0 0 1 5.775 -5.996l.225 -.004h3z"
+            />
+          </svg>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="icon icon-tabler icon-tabler-brand-twitter"
+          >
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path
+              d="M14.058 3.41c-1.807 .767 -2.995 2.453 -3.056 4.38l-.002 .182l-.243 -.023c-2.392 -.269 -4.498 -1.512 -5.944 -3.531a1 1 0 0 0 -1.685 .092l-.097 .186l-.049 .099c-.719 1.485 -1.19 3.29 -1.017 5.203l.03 .273c.283 2.263 1.5 4.215 3.779 5.679l.173 .107l-.081 .043c-1.315 .663 -2.518 .952 -3.827 .9c-1.056 -.04 -1.446 1.372 -.518 1.878c3.598 1.961 7.461 2.566 10.792 1.6c4.06 -1.18 7.152 -4.223 8.335 -8.433l.127 -.495c.238 -.993 .372 -2.006 .401 -3.024l.003 -.332l.393 -.779l.44 -.862l.214 -.434l.118 -.247c.265 -.565 .456 -1.033 .574 -1.43l.014 -.056l.008 -.018c.22 -.593 -.166 -1.358 -.941 -1.358l-.122 .007a.997 .997 0 0 0 -.231 .057l-.086 .038a7.46 7.46 0 0 1 -.88 .36l-.356 .115l-.271 .08l-.772 .214c-1.336 -1.118 -3.144 -1.254 -5.012 -.554l-.211 .084z"
+            />
+          </svg>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="icon icon-tabler icon-tabler-brand-linkedin"
+          >
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path
+              d="M17 2a5 5 0 0 1 5 5v10a5 5 0 0 1 -5 5h-10a5 5 0 0 1 -5 -5v-10a5 5 0 0 1 5 -5zm-9 8a1 1 0 0 0 -1 1v5a1 1 0 0 0 2 0v-5a1 1 0 0 0 -1 -1m6 0a3 3 0 0 0 -1.168 .236l-.125 .057a1 1 0 0 0 -1.707 .707v5a1 1 0 0 0 2 0v-3a1 1 0 0 1 2 0v3a1 1 0 0 0 2 0v-3a3 3 0 0 0 -3 -3m-6 -3a1 1 0 0 0 -.993 .883l-.007 .127a1 1 0 0 0 1.993 .117l.007 -.127a1 1 0 0 0 -1 -1"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
